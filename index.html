@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excel Sheet Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📊 Excel Sheet Analyzer</h1>
+      <p>Upload aur analyze kare apni Excel sheets with powerful operations</p>
+    </header>
+
+    <main>
+      <!-- File Upload Section -->
+      <section class="upload-section" id="upload-section">
+        <div class="upload-container">
+          <div class="upload-icon">📊</div>
+          <h2>Excel Sheet Analyzer</h2>
+          <p>Upload your Excel/CSV file to perform advanced data analysis</p>
+          
+          <div class="file-input-wrapper">
+            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+            <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+              <span class="btn-icon">📁</span>
+              Choose Excel/CSV File
+            </button>
+          </div>
+          
+          <div class="supported-formats">
+            <small>Supported formats: .xlsx, .xls, .csv</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- Data Preview Section -->
+      <section class="preview-section" id="preview-section" style="display: none;">
+        <h2>📋 Data Preview</h2>
+        <div class="file-info" id="file-info"></div>
+        <div class="data-sample" id="data-sample"></div>
+        <div class="column-mapping" id="column-mapping"></div>
+        <button class="process-btn" id="process-btn" style="display: none;">Start Analysis</button>
+      </section>
+
+      <!-- Analysis Dashboard -->
+      <section class="dashboard-section" id="dashboard-section" style="display: none;">
+        <h2>📊 Analysis Dashboard</h2>
+        
+        <!-- Quick Stats -->
+        <div class="stats-grid" id="stats-grid"></div>
+        
+        <!-- Analysis Operations -->
+        <div class="operations-grid">
+          <div class="operation-card" data-operation="summary">
+            <div class="op-icon">📈</div>
+            <h3>Data Summary</h3>
+            <p>Basic statistics and overview</p>
+          </div>
+          
+          <div class="operation-card" data-operation="filter">
+            <div class="op-icon">🔍</div>
+            <h3>Filter & Search</h3>
+            <p>Filter data by conditions</p>
+          </div>
+          
+          <div class="operation-card" data-operation="groupby">
+            <div class="op-icon">📊</div>
+            <h3>Group Analysis</h3>
+            <p>Group by columns and analyze</p>
+          </div>
+          
+          <div class="operation-card" data-operation="charts">
+            <div class="op-icon">📉</div>
+            <h3>Charts & Graphs</h3>
+            <p>Visualize your data</p>
+          </div>
+          
+          <div class="operation-card" data-operation="admissions">
+            <div class="op-icon">🎓</div>
+            <h3>Admissions Analysis</h3>
+            <p>₹10,000 transactions by month</p>
+          </div>
+          
+          <div class="operation-card" data-operation="installments">
+            <div class="op-icon">💰</div>
+            <h3>Installments Analysis</h3>
+            <p>₹7,000 / split same day by month</p>
+          </div>
+          
+          <div class="operation-card" data-operation="calculations">
+            <div class="op-icon">🧮</div>
+            <h3>Calculations</h3>
+            <p>Sum, Average, Count operations</p>
+          </div>
+          
+          <div class="operation-card" data-operation="export">
+            <div class="op-icon">💾</div>
+            <h3>Export Results</h3>
+            <p>Download processed data</p>
+          </div>
+        </div>
+        
+        <!-- Results Area -->
+        <div class="results-area" id="results-area"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="logic.js"></script>
+</body>
+</html>
